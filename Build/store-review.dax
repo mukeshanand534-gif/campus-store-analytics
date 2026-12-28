@@ -1,0 +1,44 @@
+// Optional Power BI query for the clean CSV imported as campus_store_clean.
+// Make week, visits, orders, revenue and returns whole numbers. Category is text.
+DEFINE
+    MEASURE 'campus_store_clean'[Visit count] =
+        SUM ( 'campus_store_clean'[visits] )
+    MEASURE 'campus_store_clean'[Order count] =
+        SUM ( 'campus_store_clean'[orders] )
+    MEASURE 'campus_store_clean'[Gross INR] =
+        SUM ( 'campus_store_clean'[revenue] )
+    MEASURE 'campus_store_clean'[Return count] =
+        SUM ( 'campus_store_clean'[returns] )
+    MEASURE 'campus_store_clean'[Conversion] =
+        DIVIDE ( [Order count], [Visit count] )
+    MEASURE 'campus_store_clean'[Average order INR] =
+        DIVIDE ( [Gross INR], [Order count] )
+    MEASURE 'campus_store_clean'[Return rate] =
+        DIVIDE ( [Return count], [Order count] )
+
+// Unfiltered store measures. Conversion and return rate are fractions.
+EVALUATE
+    ROW (
+        "Visits", [Visit count],
+        "Orders", [Order count],
+        "Gross INR", [Gross INR],
+        "Returns", [Return count],
+        "Conversion", [Conversion],
+        "AOV INR", [Average order INR],
+        "Return rate", [Return rate]
+    )
+
+// Week and category detail for the trend and revenue comparisons.
+EVALUATE
+    SUMMARIZECOLUMNS (
+        'campus_store_clean'[week],
+        'campus_store_clean'[category],
+        "Visits", [Visit count],
+        "Orders", [Order count],
+        "Gross INR", [Gross INR],
+        "Returns", [Return count],
+        "Conversion", [Conversion],
+        "AOV INR", [Average order INR],
+        "Return rate", [Return rate]
+    )
+ORDER BY 'campus_store_clean'[week], 'campus_store_clean'[category]

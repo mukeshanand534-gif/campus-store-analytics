@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Rebuild dashboard and summaries",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "scripts/analytics.py"
+      ],
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $exe = Get-Command -Name py.exe,python.exe -ErrorAction SilentlyContinue | Where-Object { $_.Source -notlike '*\\\\Microsoft\\\\WindowsApps\\\\*' } | Select-Object -First 1 -ExpandProperty Source; if (!$exe) { $exe = Get-AppxPackage -Name 'OpenAI.CodexPrimaryRuntime*' | ForEach-Object { Join-Path $_.InstallLocation 'dependencies\\python\\python.exe' } | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1 }; if (!$exe) { throw 'Install Python 3.10 or newer and reopen VS Code.' }; & $exe scripts/analytics.py; exit $LASTEXITCODE"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check data and dashboard",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Test",
+        "-v"
+      ],
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $exe = Get-Command -Name py.exe,python.exe -ErrorAction SilentlyContinue | Where-Object { $_.Source -notlike '*\\\\Microsoft\\\\WindowsApps\\\\*' } | Select-Object -First 1 -ExpandProperty Source; if (!$exe) { $exe = Get-AppxPackage -Name 'OpenAI.CodexPrimaryRuntime*' | ForEach-Object { Join-Path $_.InstallLocation 'dependencies\\python\\python.exe' } | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1 }; if (!$exe) { throw 'Install Python 3.10 or newer and reopen VS Code.' }; & $exe -m unittest discover -s Test -v; exit $LASTEXITCODE"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

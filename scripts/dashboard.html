@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus store · Performance review</title>
+<style>
+:root{--ink:#142e34;--dim:#4c666b;--paper:#f4f6f3;--line:#d7e0dd;--teal:#067469;--amber:#ae491c;--blue:#345d94}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102f35;color:white} header>div,main,footer{width:min(1240px,92%);margin:auto}
+header>div,.row,.filters,.group,.inline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div,.row{justify-content:space-between} header>div{min-height:70px;padding:12px 0}
+.brand{font-weight:650;letter-spacing:-.35px;font-size:20px}.brand svg{color:#80debe}.tag{font-size:13px;color:#c9dedc}
+main{padding-top:30px} h1,h2,h3,p{margin:0} h1{font-size:clamp(27px,3vw,36px);font-weight:650;line-height:1.2;letter-spacing:-1.3px}
+h2{font-size:18px;letter-spacing:-.35px;font-weight:650}h3,.mini{font-size:14px;font-weight:600}.muted,footer{color:var(--dim);font-size:13px}
+button,select{font:inherit;color:var(--ink);border:1px solid #b4c7c5;background:white;padding:9px 15px;border-radius:8px;cursor:pointer;font-weight:550;font-size:14px}
+button:hover,select:hover{border-color:var(--teal);background:#ecf9f6}
+:focus-visible{outline:3px solid #1882bd;outline-offset:3px}
+.filters{margin:24px 0 18px;gap:24px}.group{gap:9px}.seg{display:flex;border:1px solid #b4c7c5;background:white;border-radius:8px;padding:3px;gap:2px}
+.seg button{border:0;border-radius:5px;background:transparent;padding:6px 15px}.seg button:hover{background:#e2f1ee}.seg .active,.seg .active:hover{color:white;background:var(--teal)}
+#reset{background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;padding:6px 2px;color:var(--teal)}
+#scope{margin-top:5px;color:var(--dim)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.stat{position:relative;overflow:hidden}.stat h2{font-size:14px;letter-spacing:0;color:var(--dim)}
+.value{font-size:clamp(29px,3vw,38px);line-height:1.25;font-weight:650;letter-spacing:-1px;margin:5px 0 6px}
+.stat p{font-size:14px}.stat:first-child{background:#123d40;border-color:#123d40;color:white}
+.stat:first-child p,.stat:first-child h2{color:#cbe8de}.stat:nth-child(2) .value{color:var(--teal)}.stat:nth-child(3) .value{color:var(--amber)}
+.chart .muted{margin-top:3px;min-height:20px}.plot{margin:9px 0 0}.plot svg{display:block;width:100%;height:auto}
+.chart .note{border-top:1px solid var(--line);padding-top:12px;font-size:14px;line-height:1.5}
+.tablebox{padding:0;overflow:hidden}.tablebox>.row{padding:17px 22px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}
+th,td{padding:10px 15px;text-align:right;border-top:1px solid #e3e9e6}th{text-align:right;background:#f2f6f4;color:#37575a;font-weight:600;font-size:13px}
+td:nth-child(-n+2),th:nth-child(-n+2),tfoot th:first-child{text-align:left}td:first-child,th:first-child{padding-left:22px}td:last-child,th:last-child{padding-right:22px}
+tfoot th{color:var(--ink);background:#e6f1ee;text-align:right;font-size:14px}tfoot th:nth-child(2){text-align:right}
+tbody tr:hover{background:#f0faf7}footer{padding:18px 0 30px}footer p+p{margin-top:6px}
+@media(max-width:960px){.panel:not(.tablebox){padding:15px}.three{gap:10px}.chart h2{font-size:16px}.stat p{font-size:13px}.filters{gap:12px}.chart .muted{min-height:39px}}
+@media(max-width:760px){.three{grid-template-columns:1fr}.panel:not(.tablebox){padding:19px}.chart .muted{min-height:0}.plot{max-width:410px;margin:8px auto}.filters{align-items:flex-start;flex-direction:column}.seg button{padding:7px 10px}.tag{display:none}main{padding-top:20px}.stat{display:grid;grid-template-columns:1fr auto;align-items:center}.stat p{grid-column:1/-1}.chart h2{font-size:19px}.tablebox>.row{padding:15px}.value{margin:0}.group{gap:6px}}
+@media print{body{background:white}.filters,button,.tag,header{display:none}main{width:100%;padding:0}.three{grid-template-columns:repeat(3,1fr)}.panel{break-inside:avoid}.scroll{overflow:visible}td,th{padding:5px 4px;font-size:11px}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div><div class="brand inline"><svg width="30" height="32" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h22l2 20H2zM10 12V7a5 5 0 0 1 10 0v5M9 24v-4m6 4v-7m6 7V14"/></svg>Campus store</div><div class="tag">Four-week review &nbsp; / &nbsp; Gross sales in INR</div></div></header>
+<main>
+<div class="row"><div><h1>Store performance</h1><p id="scope" aria-live="polite"></p></div>
+<button class="inline" id="download"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>Download CSV</button></div>
+<div class="filters">
+<div class="group"><label for="category" class="mini">Category</label><select id="category"><option value="All">All categories</option><option>Books</option><option>Stationery</option><option>Accessories</option></select></div>
+<div class="group"><span class="mini">Week</span><div class="seg" id="weeks" role="group" aria-label="Week"><button data-week="0">All</button><button data-week="1">W1</button><button data-week="2">W2</button><button data-week="3">W3</button><button data-week="4">W4</button></div></div>
+<button id="reset">Reset filters</button>
+</div>
+<section class="three" aria-label="Selected totals">
+<article class="stat panel"><h2>Gross revenue</h2><div class="value" id="gross"></div><p id="aov"></p></article>
+<article class="stat panel"><h2>Conversion</h2><div class="value" id="conv"></div><p id="orders"></p></article>
+<article class="stat panel"><h2>Return rate</h2><div class="value" id="rate"></div><p id="returns"></p></article>
+</section>
+<section class="three" aria-label="Trend and category comparisons">
+<article class="chart panel"><h2>Conversion by week</h2><p class="muted trendScope"></p><div class="plot" id="conversionPlot"></div><p class="note" id="conversionNote"></p></article>
+<article class="chart panel"><h2>Return rate by week</h2><p class="muted trendScope"></p><div class="plot" id="ratePlot"></div><p class="note" id="rateNote"></p></article>
+<article class="chart panel"><h2>Gross revenue by category</h2><p class="muted" id="revenueScope"></p><div class="plot" id="revenuePlot"></div><p class="note" id="revenueNote"></p></article>
+</section>
+<section class="tablebox panel"><div class="row"><h2>Records in selection</h2><span class="muted" id="count"></span></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Selected store records">
+<table><thead><tr><th>Week</th><th>Category</th><th>Visits</th><th>Orders</th><th>Gross INR</th><th>Returns</th><th>Conversion</th><th>AOV INR</th><th>Return rate</th></tr></thead>
+<tbody id="records"></tbody><tfoot id="total"></tfoot></table></div></section>
+</main>
+<footer><p><strong>How to read this report.</strong> Both filters apply to the totals, records and CSV. The trend charts keep all four weeks for comparison. The revenue chart keeps all categories. Your selections are highlighted.</p>
+<p>Conversion = orders ÷ visits. Average order value (AOV) = gross revenue ÷ orders. Return rate = returns ÷ orders. Each ratio uses totals for the displayed group. A dash means the denominator is zero.</p>
+<p>Source &nbsp;·&nbsp; Campus store starter data, weeks 1–4. The records are fictional. Return counts do not show refund amounts or link returns to purchase dates.</p></footer>
+<script id="rows" type="application/json">{{ROWS}}</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const rows = JSON.parse(el("rows").textContent);
+const categories = ["Books","Stationery","Accessories"];
+let week = 0, selected = [];
+const num = (n,d=0) => n == null ? "—" : n.toLocaleString("en-IN",{minimumFractionDigits:d, maximumFractionDigits:d});
+const pct = (n,d=2) => n == null ? "—" : num(n*100,d)+"%";
+const money = (n,d=0) => n == null ? "—" : "₹"+num(n,d);
+function totals(group){
+  const sum = name => group.reduce((s,r) => s+r[name],0);
+  const v=sum("visits"),o=sum("orders"),g=sum("revenue"),r=sum("returns");
+  return {v,o,g,r,conversion:v?o/v:null,rate:o?r/o:null,aov:o?g/o:null};
+}
+const label = (x,y,text,color="#526870",anchor="middle",size=12,weight=500) =>
+  '<text x="'+x+'" y="'+y+'" font-weight="'+weight+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'">'+text+'</text>';
+const plot = (id,desc,marks) => {
+  el(id).innerHTML='<svg viewBox="0 0 340 186" role="img" aria-label="'+desc+'">'+marks+'</svg>';
+};
+function trend(key, values, color, name){
+  const max=Math.max(0.05,Math.ceil(Math.max(...values)/0.05)*0.05);
+  const x=i=>60+i*84, y=v=>150-116*v/max;
+  let marks=week ? '<rect x="'+(x(week-1)-26)+'" y="6" width="52" height="173" rx="7" fill="#eaf1ee"/>' : "";
+  for(const val of [0,max/2,max]){
+    marks+='<path d="M40 '+y(val)+'H336" stroke="#dce6e2"/>'+label(34,y(val)+4,pct(val,val===max/2 && Math.round(max*100)%2 ? 1 : 0),"#53676b","end",11);
+  }
+  values.forEach((v,i)=>{
+    if(i && v!==null && values[i-1]!==null){
+      marks+='<path d="M'+x(i-1)+' '+y(values[i-1])+' L'+x(i)+' '+y(v)+'" stroke="'+color+'" stroke-width="3" stroke-linecap="round"/>';
+    }
+  });
+  values.forEach((v,i)=>{
+    if(v!==null) marks+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="5" fill="'+color+'" stroke="white" stroke-width="2"/>';
+    marks+=label(x(i),v===null?95:y(v)-12,pct(v,1),color,"middle",13,650);
+    marks+=label(x(i),172,"W"+(i+1),"#385257","middle",12,week===i+1?700:500);
+  });
+  plot(key+"Plot",name+" "+values.map((v,i)=>"week "+(i+1)+" "+pct(v)).join(", "),marks);
+  const change=(values[3]-values[0])*100;
+  el(key+"Note").textContent=values[0]===null||values[3]===null ? "An endpoint has no denominator." :
+    (Math.abs(change)<1e-8 ? name+" held at "+pct(values[3])+" from W1 to W4." :
+      name+(change>0?" rose ":" fell ")+num(Math.abs(change),2)+" percentage points from W1 to W4.");
+}
+function revenueBar(values,category){
+  const max=Math.max(...values,1),sum=values.reduce((a,b)=>a+b,0);
+  let marks="";
+  categories.forEach((c,i)=>{
+    const y=27+55*i;
+    const color=category==="All"||category===c?"#345d94":"#a9bad1";
+    marks+=label(2,y,c,"#304e54","start",13,550)+label(337,y,money(values[i]),"#203e50","end",13,650);
+    marks+='<rect x="2" y="'+(y+9)+'" width="335" height="13" rx="3" fill="#ecf0f4"/><rect x="2" y="'+(y+9)+'" width="'+(335*values[i]/max)+'" height="13" rx="3" fill="'+color+'"/>';
+  });
+  plot("revenuePlot",categories.map((c,i)=>c+" "+money(values[i])).join(", "),marks);
+  const i=category==="All"?values.indexOf(Math.max(...values)):categories.indexOf(category);
+  el("revenueNote").textContent=sum ? categories[i]+" accounted for "+pct(values[i]/sum,1)+" of gross revenue in this period." : "No gross revenue in this period.";
+}
+function cells(m,tag){
+  return [num(m.v),num(m.o),num(m.g),num(m.r),pct(m.conversion),num(m.aov,2),pct(m.rate)]
+    .map(s=>"<"+tag+">"+s+"</"+tag+">").join("");
+}
+function render(){
+  const category=el("category").value;
+  const cat=category==="All"?"All categories":category;
+  const period=week?"Week "+week:"Weeks 1–4";
+  const segment=rows.filter(r=>category==="All"||r.category===category);
+  selected=segment.filter(r=>!week||r.week===week);
+  const m=totals(selected);
+  for(const b of document.querySelectorAll("[data-week]")){
+    const active=Number(b.dataset.week)===week;
+    b.classList.toggle("active",active);
+    b.setAttribute("aria-pressed",String(active));
+  }
+  el("scope").textContent=cat+"  /  "+period;
+  el("gross").textContent=money(m.g);
+  el("aov").textContent=money(m.aov,2)+" average order value";
+  el("conv").textContent=pct(m.conversion);
+  el("orders").textContent=num(m.o)+" orders from "+num(m.v)+" visits";
+  el("rate").textContent=pct(m.rate);
+  el("returns").textContent=num(m.r)+" returns across "+num(m.o)+" orders";
+  for(const s of document.querySelectorAll(".trendScope")) s.textContent=cat+" · Weeks 1–4";
+  el("revenueScope").textContent=period+" · All categories";
+  const weeks=[1,2,3,4].map(w=>totals(segment.filter(r=>r.week===w)));
+  trend("conversion",weeks.map(m=>m.conversion),"#067469","Conversion");
+  trend("rate",weeks.map(m=>m.rate),"#ae491c","Return rate");
+  revenueBar(categories.map(c=>totals(rows.filter(r=>r.category===c&&(!week||r.week===week))).g),category);
+  el("count").textContent=selected.length+" of "+rows.length+" rows";
+  el("records").innerHTML=selected.map(r=>"<tr><td>W"+r.week+"</td><td>"+r.category+"</td>"+cells(totals([r]),"td")+"</tr>").join("");
+  el("total").innerHTML='<tr><th colspan="2">Selection</th>'+cells(m,"th")+"</tr>";
+}
+el("weeks").addEventListener("click",e=>{if(e.target.dataset.week!==undefined){week=Number(e.target.dataset.week);render();}});
+el("category").addEventListener("change",render);
+el("reset").addEventListener("click",()=>{el("category").value="All";week=0;render();});
+el("download").addEventListener("click",()=>{
+  const cols=Object.keys(rows[0]);
+  const csv=[cols.join(","),...selected.map(r=>cols.map(c=>r[c]).join(","))].join("\r\n")+"\r\n";
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="campus-store-"+el("category").value+"-"+(week?"W"+week:"all-weeks")+".csv";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+Dirty CSV line,Week,Category,Action,Before,After
+6,2,Stationery,Restore blank orders,Unknown,96 orders from canonical line 6
+14,1,Books,Remove identical duplicate,Copy of dirty line 2,Keep first occurrence
