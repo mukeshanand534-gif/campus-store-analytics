@@ -1,0 +1,7 @@
+Dashboard issue,Revision,Known total,Filtered total,QA result
+Category context could be overlooked,Display selected category above the KPIs,624 orders overall,"Books, 147 orders and INR 29400","Pass in browser, four rows"
+Week context could be overlooked,Keep active week highlighted,624 orders overall,"W4, 160 orders and INR 20600","Pass in browser, three rows"
+Two filters can obscure the denominator,Display both choices and contributing row count,"Books, 147 orders","Books W4, 28 orders / 280 visits = 10.00%","Pass in browser, one row"
+Old filters can affect later review,Provide a single reset action,"12 rows, INR 80550","All categories and weeks, INR 80550",Pass after clearing Accessories W4
+A download may include unselected records,Export only the selected detail rows,12 data rows,"Accessories W4, one row with 24 orders","Pass, downloaded CSV matched all six fields"
+Mobile chart labels can be cut off,Stack charts and let detail table scroll separately,20 desktop selections,"390 px screen, Books W4 = 10%","Pass, no chart text outside its bounds"

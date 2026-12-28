@@ -1,0 +1,37 @@
+File or URL,Purpose,Open or run steps,Version,Access checked
+README.md,"Project overview, results and setup",Open in VS Code or GitHub,v1,Local copy checked
+Brief/project.md,"Business questions, scope, learning plan and example",Read in a Markdown viewer,v1,Local copy checked
+Research/model.md,"Logical model, data flow and reconciliation",Use GitHub to view the Mermaid diagram,v1,Local copy checked
+Research/transformation-log.csv,Exact duplicate and source lookup,Read with the two original CSVs,v1,Local copy checked
+Research/by-category.csv,Category totals and weighted ratios,Open in a spreadsheet,v1,Local copy checked
+Research/by-week.csv,Week totals and weighted ratios,Open in a spreadsheet,v1,Local copy checked
+Research/insights.md,Decision memo and alternative explanations,Read in a Markdown viewer,v1,Local copy checked
+Research/recommendations.csv,"Proposed owners, evidence and open questions",Open in a spreadsheet,v1,Local copy checked
+data/source/campus_store_raw.csv,Untouched canonical records,Open as UTF-8 CSV,v1,Local copy checked
+data/source/campus_store_dirty.csv,Untouched practice file,Open as UTF-8 CSV,v1,Local copy checked
+data/campus_store_clean.csv,Reconciled 12-row table,Open as UTF-8 CSV,v1,Local copy checked
+Build/dashboard.html,Interactive browser dashboard and filtered download,Open the local copy in a browser,v1,Local copy checked
+Build/Campus-Store.xlsx,Editable spreadsheet dashboard and formulas,Open in Excel and set C5 and F5 on Dashboard,v1,Local copy checked
+Build/store-review.dax,Optional Power BI measures and queries,Read in VS Code and see Final/refresh.md,v1,Local text only. Power BI not run.
+Final/Student-Workbook.docx,Completed editable checkpoints and reflection,Open in Word,v1,Local copy checked
+Final/Store-Review.pptx,Five-slide management presentation,Open in PowerPoint,v1,Local copy checked
+Final/dashboard-preview.png,Preview of the unfiltered browser report,Open in an image viewer,v1,Local copy checked
+Final/refresh.md,"Refresh, reset, test steps and limits",Read in a Markdown viewer,v1,Local copy checked
+checkpoints/worksheet-01.csv,Field dictionary,Open as UTF-8 CSV,v1,Local copy checked
+checkpoints/worksheet-02.csv,Quality log and reconciliation,Open as UTF-8 CSV,v1,Local copy checked
+checkpoints/worksheet-03.csv,Measure dictionary,Open as UTF-8 CSV,v1,Local copy checked
+checkpoints/worksheet-04.csv,Supporting slices and alternative explanations,Open as UTF-8 CSV,v1,Local copy checked
+checkpoints/worksheet-05.csv,Dashboard revisions and checks,Open as UTF-8 CSV,v1,Local copy checked
+checkpoints/worksheet-06.csv,Presentation claims and actions,Open as UTF-8 CSV,v1,Local copy checked
+scripts/analytics.py,"Data validation, cleanup, summaries and report build",Run python scripts/analytics.py,v1,Local copy checked
+scripts/dashboard.html,"Editable HTML, CSS and JavaScript template",Edit in VS Code and rebuild,v1,Local copy checked
+Test/test_analytics.py,Fourteen automated data checks,Run python -m unittest discover -s Test -v,v1,Local copy checked
+Test/browser.cjs,Automated browser interactions and layout checks,Run node Test/browser.cjs with Playwright and Chrome,v1,Local copy checked
+Test/browser-results.csv,All 20 browser selections,Compare against the canonical data,v1,Local copy checked
+Test/excel-results.csv,All 20 Excel selections,Compare against the canonical data,v1,Local copy checked
+Test/evidence-log.csv,Expected and observed results with limits,Open as UTF-8 CSV,v1,Local copy checked
+Test/check_package.py,"Verify links, contents and complete filter logs",Run python Test/check_package.py,v1,Local copy checked
+.vscode/tasks.json,VS Code build and test tasks,Use Terminal > Run Task,v1,Local copy checked
+.gitattributes,Preserve original CSV bytes and Office files,Read in VS Code,v1,Local copy checked
+.gitignore,"Exclude temporary, lock and local package files",Read in VS Code,v1,Local copy checked
+file-index.csv,Handover manifest,Open as UTF-8 CSV,v1,Local copy checked

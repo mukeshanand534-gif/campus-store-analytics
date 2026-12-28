@@ -1,0 +1,8 @@
+Measure,Numerator,Denominator,Aggregation rule,Visual
+Visits,Recorded visits,None,Sum selected rows,Conversion detail
+Orders,Recorded orders,None,Sum selected rows,Conversion and return detail
+Gross revenue,Revenue in INR,None,Sum selected rows before any refunds,Gross revenue by category
+Returns,Recorded returns,None,Sum selected rows regardless of original sale date,Return detail
+Conversion,Sum of orders,Sum of visits,Divide after applying filters. 624 / 3060 = 20.39%.,Conversion by week
+Average order value (INR),Sum of revenue,Sum of orders,Divide after applying filters. 80550 / 624 = INR 129.09.,Average order value under gross revenue
+Return rate,Sum of returns,Sum of orders,Divide after applying filters. 43 / 624 = 6.89%. Purchase dates are unknown.,Return rate by week

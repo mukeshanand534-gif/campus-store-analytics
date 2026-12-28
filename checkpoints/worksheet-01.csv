@@ -1,0 +1,7 @@
+Field,Meaning,Type and unit,Grain,Quality rule
+week,Relative reporting week,Integer 1 to 4,Part of week and category key,Pair each week exactly once with each category
+category,Product group,Text label,Part of week and category key,"Use Books, Stationery or Accessories"
+visits,Recorded visits including possible repeat visits,Integer count,One week and category,Nonnegative and present. Do not treat as unique customers.
+orders,Orders placed,Integer count,One week and category,From zero to visits in this dataset. Resolve blanks from the matching source key.
+revenue,Gross sales before refunds,Whole INR,One week and category,Nonnegative and present. Refunds and costs are unavailable.
+returns,Returns recorded,Integer count,One week and category,Nonnegative and present. Original purchase week is unknown.

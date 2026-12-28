@@ -1,0 +1,6 @@
+Question,Supporting slice,Calculation,Alternative explanation,Next data
+Did Books attract fewer visits?,Books W1 and W4,"Visits 200 to 280, orders 40 to 28, conversion 20% to 10%",Visitors may have different purchase intent or encountered unavailable titles,"Visits by source, title-level stock and searches"
+Did accessory returns grow in step with orders?,Accessories W1 and W4,2 / 15 = 13.33% vs 6 / 24 = 25.00%. Increase of 11.67 percentage points.,Returns may be from earlier sales or a different mix of items,"Order ID, sale date, return date, reason, SKU and refunded INR"
+Why did gross sales rise overall?,All categories W1 to W4,"Accessories +3600, Stationery +900, Books -2400 = INR 2100 increase",Choosing the W2 peak instead gives a decline of INR 200,More weeks and item quantities
+How much did visit mix matter?,W4 visits at W1 category rates,188 / 880 = 21.36% vs 160 / 880 = 18.18% actual,Category conversion may depend on which visitors arrived,Comparable groups by channel and search intent
+Is the comparison sensitive to small counts?,Accessories W4,"One additional return changes 6/24 to 7/24, a 4.17 percentage point shift",A short reporting delay could move a return across weeks,More weeks and equal return windows

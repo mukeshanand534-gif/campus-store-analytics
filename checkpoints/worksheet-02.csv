@@ -1,0 +1,4 @@
+Issue,Raw row reference,Chosen rule,Before,After,Reconciliation
+Duplicate,Dirty lines 2 and 14 / Week 1 Books,Keep line 2 after checking all six fields. Reject conflicts.,"13 rows, INR 88,550","12 rows, INR 80,550","Remove 200 visits, 40 orders, INR 8,000 and 2 returns"
+Blank orders,Dirty line 6 / Week 2 Stationery,Look up week and category in canonical CSV line 6,"Unknown, 528 known orders after deduplication","96 restored, 624 total",528 + 96 = 624. All six fields match the source.
+Coverage,Raw and clean lines 2 through 13,Require four weeks times three categories,12 unique source keys,12 matching clean keys,"Every field agrees. Totals are 3060 visits, 624 orders, INR 80550 and 43 returns."
